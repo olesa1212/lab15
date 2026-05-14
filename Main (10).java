@@ -6,17 +6,17 @@ void main() {
     Scanner scan = new Scanner(System.in);
     System.out.println("Введите строку с ip-адрессом");
     String a = scan.nextLine();
-    String pat = "(\\d?\\d|[0-2][0-4]\\d|25[0-5])\\.\\1\\.\\1\\.\\1";
-    Pattern p = Pattern.compile(pat);
-    Matcher m = p.matcher(a);
+    String pat = ("\\b((25[0-5]|2[0-4]\\d|1\\d\\d|\\d?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1\\d\\d|\\d?\\d)\\b")
+    Pattern b = Pattern.compile(pat);
+    Matcher c = b.matcher(a);
     String res = "Адресс v4: ";
-    while(m.find()){
-        System.out.println("Адресс v4: " + m.group());
-        res += m.group() + " ";
+    while(c.find()){
+        System.out.println("Адресс v4: " + c.group());
+        res += c.group() + " ";
     }
     try{
-        File f = new File("text.txt");
-        if(f.createNewFile()){
+        File d = new File("text.txt");
+        if(d.createNewFile()){
             System.out.println("File created");
         }
         else{
